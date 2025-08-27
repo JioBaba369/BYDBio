@@ -45,7 +45,7 @@ export default function SignUpPage() {
 
             fetchAndActivate(remoteConfig)
                 .then(() => {
-                    const newButtonText = getString(remoteConfig, "signup_button_text");
+                    const newButtonText = getString(remoteConfig!, "signup_button_text");
                     if (newButtonText) {
                         setButtonText(newButtonText);
                     }

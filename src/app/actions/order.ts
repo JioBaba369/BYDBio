@@ -3,7 +3,6 @@
 
 import { z } from 'zod';
 import { getAuth } from "firebase-admin/auth";
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase-admin';
 import { auth as clientAuth } from '@/lib/firebase';
 
@@ -41,12 +40,12 @@ export async function placeOrder(
   }
 
   try {
-    const ordersRef = collection(db, 'orders');
-    await addDoc(ordersRef, {
+    const ordersRef = db.collection('orders');
+    await ordersRef.add({
       userId: currentUser.uid,
       ...validatedFields.data,
       status: 'processing',
-      createdAt: serverTimestamp(),
+      createdAt: new Date(),
     });
 
     return { success: true };

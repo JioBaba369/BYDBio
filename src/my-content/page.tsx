@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { getCalendarItems, toggleRsvp, deleteEvent, type CalendarItem } from '@/lib/events';
 import { useAuth } from '@/components/auth-provider';
-import { Search, MapPin, Tag, Briefcase, DollarSign, X, Clock, MoreHorizontal, Edit, Trash2, PlusCircle, List, LayoutGrid, CalendarPlus, UserCheck, Calendar as CalendarIcon, Info } from 'lucide-react';
+import { Search, MapPin, Tag, Briefcase, DollarSign, X, Clock, MoreHorizontal, Edit, Trash2, PlusCircle, List, LayoutGrid, CalendarPlus, UserCheck, Calendar as CalendarIcon, Info, ArrowUpDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
@@ -266,8 +266,8 @@ export default function MyContentPage() {
   };
 
   const handleAddToCalendar = async (item: CalendarItem) => {
-    const startTime = typeof item.startTime === 'string' ? parseISO(item.startTime) : (item.startTime as Date);
-    const endTime = typeof item.endTime === 'string' ? parseISO(item.endTime) : (item.endTime as Date);
+    const startTime = typeof item.startTime === 'string' ? parseISO(item.startTime) : (item.startTime || undefined);
+    const endTime = typeof item.endTime === 'string' ? parseISO(item.endTime) : (item.endTime || undefined);
 
     if (!user || !startTime || !endTime) {
         toast({ title: "Error", description: "Missing event details or user info.", variant: "destructive" });

@@ -17,10 +17,17 @@ const useSortableData = (items: Order[], initialSortKey: SortKey) => {
     const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc');
 
     const sortedItems = [...items].sort((a, b) => {
-        if (a[sortKey] < b[sortKey]) {
+        const aValue = a[sortKey];
+        const bValue = b[sortKey];
+        
+        if (aValue == null && bValue == null) return 0;
+        if (aValue == null) return 1;
+        if (bValue == null) return -1;
+        
+        if (aValue < bValue) {
             return sortDirection === 'asc' ? -1 : 1;
         }
-        if (a[sortKey] > b[sortKey]) {
+        if (aValue > bValue) {
             return sortDirection === 'asc' ? 1 : -1;
         }
         return 0;

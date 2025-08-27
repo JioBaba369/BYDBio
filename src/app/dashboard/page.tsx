@@ -124,14 +124,17 @@ export default function Dashboard() {
     return <DashboardSkeleton />;
   }
   
-  const getActivityLink = (item: ActivityItem) => {
+  const getActivityLink = (item: ActivityItem): string => {
     switch (item.type) {
         case 'Listing': return `/l/${item.id}`;
         case 'Job': return `/job/${item.id}`;
         case 'Event': return `/events/${item.id}`;
         case 'Offer': return `/offer/${item.id}`;
         case 'Business Page': return `/p/${item.id}`;
-        default: return '/';
+        default: 
+          // This should never happen, but TypeScript needs this
+          const exhaustiveCheck: never = item;
+          return '/';
     }
   };
 

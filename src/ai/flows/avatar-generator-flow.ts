@@ -36,7 +36,7 @@ const generateAvatarFlow = ai.defineFlow(
     inputSchema: GenerateAvatarInputSchema,
     outputSchema: GenerateAvatarOutputSchema,
   },
-  async (input) => {
+  async (input: z.infer<typeof GenerateAvatarInputSchema>) => {
     // We generate 4 images in parallel for better performance.
     const promises = Array(4).fill(null).map(() => 
       ai.generate({
@@ -53,7 +53,7 @@ const generateAvatarFlow = ai.defineFlow(
 
     const results = await Promise.all(promises);
 
-    const suggestions = results.map(result => ({
+    const suggestions = results.map((result: any) => ({
       photoDataUri: result.media!.url,
     }));
 
