@@ -2,7 +2,7 @@
 'use client';
 
 import type { User } from '@/lib/users';
-import type { Event } from '@/lib/events';
+import type { Event, EventWithAttendees } from '@/lib/events';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -25,7 +25,7 @@ import { Badge } from '@/components/ui/badge';
 
 
 interface EventDetailClientProps {
-    event: Event;
+    event: EventWithAttendees;
     author: User;
 }
 
@@ -38,22 +38,34 @@ export default function EventDetailClient({ event, author }: EventDetailClientPr
 
     const handleAddToCalendar = () => {
         const date = parseISO(event.startDate as string);
-        const icsEvent: ics.EventAttributes = {
-            start: [date.getFullYear(), date.getMonth() + 1, date.getDate(), date.getHours(), date.getMinutes()],
-            title: event.title,
-            description: event.description,
-            location: event.location,
-            url: window.location.href,
-            status: 'CONFIRMED',
-            busyStatus: 'BUSY',
-            organizer: { name: author.name, email: 'noreply@byd.bio' }, // Using a placeholder email
-        };
-
+        
+        let icsEvent: ics.EventAttributes;
+        
         if (event.endDate) {
             const endDate = parseISO(event.endDate as string);
-            icsEvent.end = [endDate.getFullYear(), endDate.getMonth() + 1, endDate.getDate(), endDate.getHours(), endDate.getMinutes()];
+            icsEvent = {
+                start: [date.getFullYear(), date.getMonth() + 1, date.getDate(), date.getHours(), date.getMinutes()],
+                end: [endDate.getFullYear(), endDate.getMonth() + 1, endDate.getDate(), endDate.getHours(), endDate.getMinutes()],
+                title: event.title,
+                description: event.description,
+                location: event.location,
+                url: window.location.href,
+                status: 'CONFIRMED',
+                busyStatus: 'BUSY',
+                organizer: { name: author.name, email: 'noreply@byd.bio' },
+            };
         } else {
-            icsEvent.duration = { hours: 2 }; // Default duration
+            icsEvent = {
+                start: [date.getFullYear(), date.getMonth() + 1, date.getDate(), date.getHours(), date.getMinutes()],
+                duration: { hours: 2 }, // Default duration
+                title: event.title,
+                description: event.description,
+                location: event.location,
+                url: window.location.href,
+                status: 'CONFIRMED',
+                busyStatus: 'BUSY',
+                organizer: { name: author.name, email: 'noreply@byd.bio' },
+            };
         }
 
 
@@ -201,8 +213,8 @@ export default function EventDetailClient({ event, author }: EventDetailClientPr
                                         <h3 className="font-semibold text-lg mb-2">{attendeeCount} Attendees</h3>
                                         <div className="flex flex-wrap items-center gap-2">
                                             <TooltipProvider>
-                                                {event.attendees.map(attendee => (
-                                                    <Tooltip key={attendee.id}>
+                                                {event.attendees?.map((attendee: Pick<User, 'uid' | 'name' | 'username' | 'avatarUrl'>) => (
+                                                    <Tooltip key={attendee.uid}>
                                                         <TooltipTrigger>
                                                             <Link href={`/u/${attendee.username}`}>
                                                                 <Avatar>

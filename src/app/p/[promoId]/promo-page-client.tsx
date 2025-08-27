@@ -125,7 +125,7 @@ export default function PromoPageClient({ promoPage, author }: PromoPageClientPr
                     </div>
                     
                     <div className="md:col-span-1 space-y-6">
-                        <AuthorCard author={author} isOwner={isOwner} authorTypeLabel="Owner" />
+                        <AuthorCard author={author} isOwner={!!isOwner} authorTypeLabel="Owner" />
                     </div>
                 </div>
             </div>

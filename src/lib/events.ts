@@ -387,7 +387,7 @@ export const getCalendarItems = async (userId: string, type: 'schedule' | 'autho
             applicants: item.applicants, rsvps: item.rsvps,
             bookerName: item.bookerName, startTime: item.startTime, endTime: item.endTime,
         };
-    }).filter((item): item is CalendarItem => item !== null);
+    }).filter((item): item is CalendarItem => Boolean(item));
 
     return formattedItems.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 };

@@ -102,8 +102,8 @@ export default function EditOfferPage() {
             
             const dataToSave: Partial<Omit<Offer, 'id' | 'authorId' | 'createdAt'>> = {
                 ...restOfData,
-                startDate: combinedStartDate,
-                endDate: combinedEndDate,
+                startDate: combinedStartDate.toISOString(),
+                endDate: combinedEndDate?.toISOString() || null,
             };
 
             await updateOffer(offerId, dataToSave);

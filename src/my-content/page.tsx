@@ -266,8 +266,8 @@ export default function MyContentPage() {
   };
 
   const handleAddToCalendar = async (item: CalendarItem) => {
-    const startTime = typeof item.startTime === 'string' ? parseISO(item.startTime) : (item.startTime || undefined);
-    const endTime = typeof item.endTime === 'string' ? parseISO(item.endTime) : (item.endTime || undefined);
+    const startTime = typeof item.startTime === 'string' ? parseISO(item.startTime) : (item.startTime as unknown as Date | undefined);
+    const endTime = typeof item.endTime === 'string' ? parseISO(item.endTime) : (item.endTime as unknown as Date | undefined);
 
     if (!user || !startTime || !endTime) {
         toast({ title: "Error", description: "Missing event details or user info.", variant: "destructive" });

@@ -2,7 +2,6 @@
 'use server';
 
 import { db } from '@/lib/firebase-admin'; // Use admin SDK for backend operations
-import { serializeDocument } from './firestore-utils';
 
 export type Order = {
     id: string;
@@ -26,8 +25,13 @@ export async function getAllOrders(): Promise<Order[]> {
     const querySnapshot = await q.get();
     
     const orders = querySnapshot.docs.map(doc => {
-        return serializeDocument<Order>(doc);
-    }).filter((order): order is Order => order !== null);
+        const data = doc.data();
+        return {
+            id: doc.id,
+            ...data,
+            createdAt: data.createdAt.toDate().toISOString(),
+        } as Order;
+    });
     
     return orders;
 }

@@ -125,7 +125,8 @@ export default function Dashboard() {
   }
   
   const getActivityLink = (item: ActivityItem): string => {
-    switch (item.type) {
+    const itemType = item.type as 'Listing' | 'Job' | 'Event' | 'Offer' | 'Business Page';
+    switch (itemType) {
         case 'Listing': return `/l/${item.id}`;
         case 'Job': return `/job/${item.id}`;
         case 'Event': return `/events/${item.id}`;
@@ -133,7 +134,7 @@ export default function Dashboard() {
         case 'Business Page': return `/p/${item.id}`;
         default: 
           // This should never happen, but TypeScript needs this
-          const exhaustiveCheck: never = item;
+          const exhaustiveCheck: never = itemType;
           return '/';
     }
   };

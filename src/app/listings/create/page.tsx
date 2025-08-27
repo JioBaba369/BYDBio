@@ -24,7 +24,7 @@ export default function CreateListingPage() {
         try {
             const { imageUrl, startDate, endDate, ...restOfData } = data;
 
-            const dataToSave: Partial<Omit<Listing, 'id' | 'authorId' | 'createdAt' | 'status' | 'views' | 'clicks' | 'searchableKeywords' | 'followerCount' | 'imageUrl'>> = {
+            const dataToSave: Partial<Omit<Listing, 'id' | 'authorId' | 'createdAt' | 'status' | 'views' | 'clicks' | 'searchableKeywords' | 'followerCount'>> = {
                 ...restOfData,
                 startDate: startDate?.toISOString() || null,
                 endDate: endDate?.toISOString() || null,
