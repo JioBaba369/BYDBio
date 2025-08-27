@@ -37,15 +37,17 @@ export default function CreateEventPage() {
             const combinedStartDate = combineDateAndTime(startDate, startTime);
             const combinedEndDate = endDate ? combineDateAndTime(endDate, endTime) : null;
 
-            const dataToSave: Partial<Omit<Event, 'id' | 'authorId' | 'createdAt' | 'status' | 'views' | 'rsvps' | 'searchableKeywords' | 'followerCount' | 'imageUrl'>> = {
+            const dataToSave: Partial<Omit<Event, 'id' | 'authorId' | 'createdAt' | 'status' | 'views' | 'rsvps' | 'searchableKeywords' | 'followerCount'>> = {
                 ...restOfData,
-                startDate: combinedStartDate,
-                endDate: combinedEndDate,
-                imageUrl: null, // Save without image first
+                startDate: combinedStartDate.toISOString(),
+                endDate: combinedEndDate?.toISOString() || null,
             };
 
             // Create the event document and get its ID
-            const eventId = await createEvent(user.uid, dataToSave);
+            const eventId = await createEvent(user.uid, {
+                ...dataToSave,
+                imageUrl: null, // Start with no image
+            });
 
             toast({
                 title: "Event Created!",

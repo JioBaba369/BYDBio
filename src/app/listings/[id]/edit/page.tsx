@@ -86,9 +86,13 @@ export default function EditListingPage() {
         }
         setIsSaving(true);
         try {
-            const { imageUrl, ...restOfData } = data;
+            const { imageUrl, startDate, endDate, ...restOfData } = data;
             
-            await updateListing(listingId, { ...restOfData });
+            await updateListing(listingId, { 
+                ...restOfData,
+                startDate: startDate?.toISOString() || null,
+                endDate: endDate?.toISOString() || null,
+            });
             
             if (imageUrl && imageUrl.startsWith('data:image')) {
                 toast({ title: "Listing Updated!", description: "Your listing has been updated. Image is uploading." });

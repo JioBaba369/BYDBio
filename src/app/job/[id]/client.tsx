@@ -141,7 +141,7 @@ export default function JobDetailClient({ job, author }: JobDetailClientProps) {
                         </Card>
                     </div>
                     <div className="md:col-span-1 space-y-6">
-                        <AuthorCard author={author} isOwner={isOwner} authorTypeLabel="Poster" />
+                        <AuthorCard author={author} isOwner={!!isOwner} authorTypeLabel="Poster" />
                     </div>
                 </div>
             </div>

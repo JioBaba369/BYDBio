@@ -85,9 +85,12 @@ export default function EditJobPage() {
         }
         setIsSaving(true);
         try {
-            const { imageUrl, ...restOfData } = data;
+            const { imageUrl, closingDate, ...restOfData } = data;
             
-            await updateJob(jobId, restOfData);
+            await updateJob(jobId, {
+                ...restOfData,
+                closingDate: closingDate?.toISOString() || null,
+            });
 
             if (imageUrl && imageUrl.startsWith('data:image')) {
                 toast({ title: "Job Updated!", description: "Your job posting has been saved. Your new image is being uploaded.", });
