@@ -118,7 +118,7 @@ export default function OfferDetailClient({ offer, author }: OfferDetailClientPr
                         </Card>
                     </div>
                     <div className="md:col-span-1 space-y-6">
-                        <AuthorCard author={author} isOwner={isOwner} authorTypeLabel="Provider" />
+                        <AuthorCard author={author} isOwner={!!isOwner} authorTypeLabel="Provider" />
                     </div>
                 </div>
             </div>

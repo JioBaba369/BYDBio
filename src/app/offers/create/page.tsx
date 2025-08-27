@@ -38,8 +38,8 @@ export default function CreateOfferPage() {
             
             const dataToSave: Partial<Omit<Offer, 'id' | 'authorId' | 'createdAt' | 'status' | 'views' | 'claims' | 'searchableKeywords' | 'followerCount' | 'imageUrl'>> = {
                 ...restOfData,
-                startDate: combinedStartDate,
-                endDate: combinedEndDate,
+                startDate: combinedStartDate.toISOString(),
+                endDate: combinedEndDate?.toISOString() || null,
                 imageUrl: null,
             };
 

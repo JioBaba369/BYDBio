@@ -107,8 +107,8 @@ export default function EditEventPage() {
             // Immediately update all text-based data
             await updateEvent(eventId, { 
                 ...finalTextData,
-                startDate: combinedStartDate,
-                endDate: combinedEndDate,
+                startDate: combinedStartDate.toISOString(),
+                endDate: combinedEndDate?.toISOString() || null,
             });
 
             // Handle image upload in the background if a new one is provided

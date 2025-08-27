@@ -4,6 +4,7 @@
 
 import type { UserProfilePayload } from '@/lib/users';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Building2, Globe, Linkedin, Mail, MapPin, Phone, Link as LinkIcon, Briefcase } from 'lucide-react';
 import { linkIconData } from '@/lib/link-icons';

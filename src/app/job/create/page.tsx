@@ -22,10 +22,11 @@ export default function CreateJobPage() {
         }
         setIsSaving(true);
         try {
-            const { imageUrl, ...restOfData } = data;
+            const { imageUrl, closingDate, ...restOfData } = data;
 
             const jobId = await createJob(user.uid, {
                 ...restOfData,
+                closingDate: closingDate?.toISOString() || null,
                 imageUrl: null, // Save without image first
             });
             

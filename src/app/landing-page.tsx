@@ -6,7 +6,7 @@ import { getAllPublicContent } from '@/lib/users';
 import type { PublicContentItem } from '@/lib/users';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent } from '@/components/ui/card';
-import { Button } from './ui/button';
+import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { PublicContentCard } from '@/components/public-content-card';
 import { ArrowRight } from 'lucide-react';

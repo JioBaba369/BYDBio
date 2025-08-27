@@ -16,7 +16,7 @@ import {
   SidebarMenuBadge,
   SidebarSeparator,
 } from '@/components/ui/sidebar';
-import { Logo } from './logo';
+import { Logo } from '@/components/logo';
 import {
   Settings,
   User,
@@ -45,9 +45,9 @@ import {
 } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Input } from './ui/input';
+import { Input } from '@/components/ui/input';
 import { useAuth } from './auth-provider';
-import { Skeleton } from './ui/skeleton';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export function MainSidebar() {
   const pathname = usePathname();

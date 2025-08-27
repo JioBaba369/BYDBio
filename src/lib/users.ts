@@ -370,7 +370,7 @@ export async function getUserProfileData(username: string, viewerId: string | nu
     
     return {
         user,
-        otherContent: otherContentWithAuthor as PublicContentItem[],
+        otherContent: otherContentWithAuthor as unknown as PublicContentItem[],
         isOwner,
         isFollowedByCurrentUser
     }
@@ -516,8 +516,11 @@ export const getAllPublicContent = async (): Promise<PublicContentItem[]> => {
             return null;
         }
 
-        const serializedItem = serializeDocument<any>({ data: () => item, id: item.id });
-        if (!serializedItem) return null;
+        const serializedItem = {
+            id: item.id,
+            ...item,
+            date: primaryDate
+        };
         
         if (serializedItem.type === 'promoPage' && serializedItem.name) {
             serializedItem.title = serializedItem.name;

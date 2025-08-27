@@ -108,7 +108,7 @@ export default function ListingDetailClient({ listing, author }: ListingDetailCl
                         </Card>
                     </div>
                     <div className="md:col-span-1 space-y-6">
-                        <AuthorCard author={author} isOwner={isOwner} authorTypeLabel="Seller" />
+                        <AuthorCard author={author} isOwner={!!isOwner} authorTypeLabel="Seller" />
                     </div>
                 </div>
             </div>
